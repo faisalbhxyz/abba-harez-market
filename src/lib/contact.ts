@@ -25,7 +25,7 @@ export const SITE = {
   whatsapp: "https://wa.me/966576273356",
   email: "harejmarket@gmail.com",
   emailMailto: "mailto:harejmarket@gmail.com",
-  url: "https://abbaharezmarket.com",
+  url: "https://abhaharajmarket.com",
   geo: {
     latitude: 18.3061,
     longitude: 42.7294,
