@@ -51,3 +51,13 @@ export function hreflangAlternates(pathWithoutLocale: string) {
     "x-default": `/ar${path}`,
   };
 }
+
+/** Absolute hreflang URLs for sitemap.xml (includes x-default → Arabic). */
+export function sitemapLanguageAlternates(pathWithoutLocale: string) {
+  const alts = hreflangAlternates(pathWithoutLocale);
+  return {
+    ar: absoluteUrl(alts.ar),
+    en: absoluteUrl(alts.en),
+    "x-default": absoluteUrl(alts["x-default"]),
+  };
+}
