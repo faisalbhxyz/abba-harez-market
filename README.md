@@ -29,13 +29,16 @@ Open [http://localhost:3000](http://localhost:3000) — redirects to `/ar`.
 ## Build
 
 ```bash
-# Cloudflare / OpenNext production bundle
+# Cloudflare / OpenNext production bundle (safe for CI)
 npm run build
 
-# Next.js only (local)
+# Next.js only
 npm run build:next
 npm start
 ```
+
+`npm run build` uses a small wrapper so OpenNext does not recursively call itself
+(Cloudflare runs `npm run build`, and OpenNext also runs `npm run build` for Next.js).
 
 ## Cloudflare deploy
 
@@ -43,7 +46,7 @@ npm start
 npm run deploy
 ```
 
-Cloudflare Workers Builds (current repo scripts):
+Cloudflare Workers Builds:
 
-- **Build command:** `npm run build` (runs OpenNext → creates `.open-next`)
+- **Build command:** `npm run build`
 - **Deploy command:** `npx wrangler deploy`
