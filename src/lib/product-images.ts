@@ -5,9 +5,9 @@ export const PRODUCT_IMAGES: Record<
   wardrobes: {
     src: "/products/wardrobes-closets-khamis-mushait.jpg",
     altAr:
-      "ألماري وخزائن ملابس للبيع في سوق أبها حارج خميس مشيط وأبها",
+      "ألماري وخزائن ملابس للبيع في سوق أبها حراج خميس مشيط وأبها",
     altEn:
-      "Wardrobes and closets for sale at Abha Harej Market Khamis Mushait and Abha",
+      "Wardrobes and closets for sale at Abha Haraj Market Khamis Mushait and Abha",
   },
   showcases: {
     src: "/products/showcases-display-khamis-mushait.jpg",
@@ -18,9 +18,9 @@ export const PRODUCT_IMAGES: Record<
   },
   cabinets: {
     src: "/products/kitchen-cabinets-khamis-mushait.jpg",
-    altAr: "كابينت مطبخ وتخزين في سوق أبها حارج خميس مشيط",
+    altAr: "كابينت مطبخ وتخزين في سوق أبها حراج خميس مشيط",
     altEn:
-      "Kitchen and storage cabinets at Abha Harej Market Khamis Mushait",
+      "Kitchen and storage cabinets at Abha Haraj Market Khamis Mushait",
   },
   ac: {
     src: "/products/air-conditioner-khamis-mushait.jpg",
@@ -30,9 +30,9 @@ export const PRODUCT_IMAGES: Record<
   },
   fridge: {
     src: "/products/refrigerator-khamis-mushait.jpg",
-    altAr: "ثلاجة وأجهزة تبريد للبيع في سوق أبها حارج خميس مشيط",
+    altAr: "ثلاجة وأجهزة تبريد للبيع في سوق أبها حراج خميس مشيط",
     altEn:
-      "Refrigerator and cooling units for sale at Abha Harej Market Khamis Mushait",
+      "Refrigerator and cooling units for sale at Abha Haraj Market Khamis Mushait",
   },
   kitchen: {
     src: "/products/kitchen-essentials-khamis-mushait.jpg",

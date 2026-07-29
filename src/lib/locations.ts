@@ -8,7 +8,7 @@ export type LocationPlace = {
 export const SERVICE_HUBS: LocationPlace[] = [
   { ar: "أبها", en: "Abha" },
   { ar: "خميس مشيط", en: "Khamis Mushait" },
-  { ar: "سوق حارج", en: "Harej Market" },
+  { ar: "سوق حراج", en: "Haraj Market" },
   { ar: "عسير", en: "Asir" },
 ];
 

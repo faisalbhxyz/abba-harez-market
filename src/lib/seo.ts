@@ -10,7 +10,7 @@ export function localSeoExtra(locale: Locale): Metadata["other"] {
     "geo.placename": isAr ? "خميس مشيط، أبها، عسير" : "Khamis Mushait, Abha, Asir",
     "geo.position": `${SITE.geo.latitude};${SITE.geo.longitude}`,
     ICBM: `${SITE.geo.latitude}, ${SITE.geo.longitude}`,
-    "business:contact_data:street_address": isAr ? "سوق حارج" : "Harej Market",
+    "business:contact_data:street_address": isAr ? "سوق حراج" : "Haraj Market",
     "business:contact_data:locality": isAr ? "خميس مشيط" : "Khamis Mushait",
     "business:contact_data:region": isAr ? "عسير" : "Asir",
     "business:contact_data:country_name": "Saudi Arabia",

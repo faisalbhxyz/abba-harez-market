@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Abha Harej Market | سوق أبها حارج",
-    short_name: "Abha Harej",
+    name: "Abha Haraj Market | سوق أبها حراج",
+    short_name: "Abha Haraj",
     description:
       "Furniture and appliance sourcing in Khamis Mushait & Abha — wardrobes, showcases, cabinets, ACs, fridges, kitchen & aluminum.",
     start_url: "/ar",

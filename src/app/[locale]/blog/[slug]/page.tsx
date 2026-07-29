@@ -254,7 +254,7 @@ export default async function BlogPostPage({
   };
 
   const howToSchema =
-    slug === "how-to-buy-from-abha-harej-market"
+    slug === "how-to-buy-from-abha-haraj-market"
       ? {
           "@context": "https://schema.org",
           "@type": "HowTo",

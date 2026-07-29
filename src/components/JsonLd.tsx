@@ -1,4 +1,4 @@
-import { SITE } from "@/lib/contact";
+import { SITE, brandAlternateNames } from "@/lib/contact";
 import { getDictionary } from "@/lib/dictionaries";
 import type { Locale } from "@/lib/i18n";
 import { ALL_SERVICE_PLACES } from "@/lib/locations";
@@ -14,13 +14,15 @@ export function JsonLd({ locale }: Props) {
   const description = dict.meta.description;
   const isAr = locale === "ar";
   const pageUrl = `${SITE.url}/${locale}`;
+  const aliases = brandAlternateNames(name);
 
   const organization = {
     "@context": "https://schema.org",
     "@type": "Organization",
     "@id": `${SITE.url}/#organization`,
     name,
-    alternateName: [locale === "ar" ? SITE.name : SITE.nameAr, "سوق حارج", "Harej Market"],
+    legalName: SITE.name,
+    alternateName: aliases,
     url: SITE.url,
     logo: {
       "@type": "ImageObject",
@@ -44,7 +46,8 @@ export function JsonLd({ locale }: Props) {
     "@type": ["LocalBusiness", "HomeAndConstructionBusiness", "Store"],
     "@id": `${SITE.url}/#business`,
     name,
-    alternateName: [locale === "ar" ? SITE.name : SITE.nameAr, "سوق حارج", "Harej Market"],
+    legalName: SITE.name,
+    alternateName: aliases,
     description,
     url: pageUrl,
     image: [
@@ -61,7 +64,7 @@ export function JsonLd({ locale }: Props) {
     parentOrganization: { "@id": `${SITE.url}/#organization` },
     address: {
       "@type": "PostalAddress",
-      streetAddress: locale === "ar" ? "سوق حارج" : "Harej Market",
+      streetAddress: locale === "ar" ? "سوق حراج" : "Haraj Market",
       addressLocality: isAr ? "خميس مشيط" : "Khamis Mushait",
       addressRegion: isAr ? "عسير" : "Asir",
       addressCountry: "SA",

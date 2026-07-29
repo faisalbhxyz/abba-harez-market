@@ -1,4 +1,4 @@
-# Abha Harej Market
+# Abha Haraj Market
 
 SEO-friendly bilingual (Arabic default + English) Next.js website for product sourcing and sales inquiries.
 
