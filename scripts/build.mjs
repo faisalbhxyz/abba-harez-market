@@ -1,22 +1,26 @@
 import { spawnSync } from "node:child_process";
 
 /**
- * Cloudflare runs `npm run build`, and OpenNext also invokes `npm run build`
- * to compile Next.js. If both are `opennextjs-cloudflare build`, they recurse
- * forever. Use OPENNEXT_NESTED to run `next build` on the inner call.
+ * Cloudflare CI runs `npm run build`.
+ * OpenNext then re-invokes `npm run build` after setting NEXT_PRIVATE_STANDALONE.
+ * If this script always called OpenNext, that recurses forever.
+ *
+ * - Nested (OpenNext child): run `next build` only (standalone mode already set).
+ * - Top-level: run full `opennextjs-cloudflare build`.
  */
-const nested = process.env.OPENNEXT_NESTED === "1";
-const args = nested
-  ? ["next", "build"]
-  : ["opennextjs-cloudflare", "build"];
+function run(command, args = []) {
+  const result = spawnSync(command, args, {
+    stdio: "inherit",
+    shell: true,
+    env: process.env,
+  });
+  if ((result.status ?? 1) !== 0) {
+    process.exit(result.status ?? 1);
+  }
+}
 
-const result = spawnSync("npx", args, {
-  stdio: "inherit",
-  shell: true,
-  env: {
-    ...process.env,
-    OPENNEXT_NESTED: "1",
-  },
-});
-
-process.exit(result.status ?? 1);
+if (process.env.NEXT_PRIVATE_STANDALONE === "true") {
+  run("npx", ["next", "build"]);
+} else {
+  run("npx", ["opennextjs-cloudflare", "build"]);
+}

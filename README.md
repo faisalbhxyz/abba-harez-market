@@ -50,3 +50,7 @@ Cloudflare Workers Builds:
 
 - **Build command:** `npm run build`
 - **Deploy command:** `npx wrangler deploy`
+
+Do **not** Retry an old failed build — that reuses the old commit. Trigger a
+**new** deployment from latest `main` (or push a new commit). Clear build
+cache if Cloudflare keeps restoring a stale output.
