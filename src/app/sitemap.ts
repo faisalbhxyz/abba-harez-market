@@ -1,9 +1,10 @@
+import { getBlogSlugs, BLOG_POSTS } from "@/lib/blog";
 import { PRODUCT_IDS, SITE } from "@/lib/contact";
 import type { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const locales = ["ar", "en"] as const;
-  const staticPaths = ["", "/about", "/products", "/faq", "/contact"];
+  const staticPaths = ["", "/about", "/products", "/blog", "/faq", "/contact"];
   const lastModified = new Date();
 
   const staticEntries = locales.flatMap((locale) =>
@@ -16,9 +17,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
           ? 1
           : path === "/products"
             ? 0.9
-            : path === "/faq"
-              ? 0.85
-              : 0.8,
+            : path === "/blog"
+              ? 0.88
+              : path === "/faq"
+                ? 0.85
+                : 0.8,
       alternates: {
         languages: {
           ar: `${SITE.url}/ar${path}`,
@@ -43,5 +46,24 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
   );
 
-  return [...staticEntries, ...productEntries];
+  const blogEntries = locales.flatMap((locale) =>
+    getBlogSlugs().map((slug) => {
+      const post = BLOG_POSTS.find((item) => item.slug === slug);
+      return {
+        url: `${SITE.url}/${locale}/blog/${slug}`,
+        lastModified: post ? new Date(post.updatedAt) : lastModified,
+        changeFrequency: "weekly" as const,
+        priority: 0.9,
+        alternates: {
+          languages: {
+            ar: `${SITE.url}/ar/blog/${slug}`,
+            en: `${SITE.url}/en/blog/${slug}`,
+          },
+        },
+        images: [`${SITE.url}/logo.png`],
+      };
+    }),
+  );
+
+  return [...staticEntries, ...productEntries, ...blogEntries];
 }

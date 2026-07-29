@@ -136,6 +136,24 @@ export function JsonLd({ locale }: Props) {
     inLanguage: ["ar-SA", "en-US"],
     publisher: { "@id": `${SITE.url}/#organization` },
     about: { "@id": `${SITE.url}/#business` },
+    hasPart: [
+      {
+        "@type": "Blog",
+        "@id": `${SITE.url}/${locale}/blog#blog`,
+        name: dict.nav.blog,
+        url: `${SITE.url}/${locale}/blog`,
+      },
+      {
+        "@type": "CollectionPage",
+        name: dict.products.title,
+        url: `${SITE.url}/${locale}/products`,
+      },
+    ],
+    potentialAction: {
+      "@type": "CommunicateAction",
+      name: locale === "ar" ? "اتصل الآن" : "Call now",
+      target: SITE.phoneTel,
+    },
   };
 
   const itemList = {

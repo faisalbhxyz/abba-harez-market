@@ -1,4 +1,5 @@
 import { AboutSection } from "@/components/AboutSection";
+import { BlogTeaser } from "@/components/BlogTeaser";
 import { ContactBlock } from "@/components/ContactBlock";
 import { FaqSection } from "@/components/FaqSection";
 import { Hero } from "@/components/Hero";
@@ -10,6 +11,7 @@ import { TrustSection } from "@/components/TrustSection";
 import { getDictionary } from "@/lib/dictionaries";
 import { isLocale } from "@/lib/i18n";
 import { SITE } from "@/lib/contact";
+import { indexFollowRobots, localSeoExtra } from "@/lib/seo";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -28,6 +30,7 @@ export async function generateMetadata({
     },
     description: dict.meta.description,
     keywords: dict.meta.keywords,
+    robots: indexFollowRobots,
     alternates: {
       canonical: `/${raw}`,
       languages: {
@@ -43,12 +46,14 @@ export async function generateMetadata({
       siteName: SITE.name,
       title: dict.meta.title,
       description: dict.meta.description,
+      images: [{ url: `${SITE.url}/logo.png`, alt: dict.meta.title }],
     },
     twitter: {
       card: "summary_large_image",
       title: dict.meta.title,
       description: dict.meta.description,
     },
+    other: localSeoExtra(raw),
   };
 }
 
@@ -86,6 +91,12 @@ export default async function HomePage({
       telephone: SITE.phoneIntl,
       url: `${SITE.url}/${raw}`,
     },
+    significantLink: [
+      `${SITE.url}/${raw}/products`,
+      `${SITE.url}/${raw}/blog`,
+      `${SITE.url}/${raw}/contact`,
+      `${SITE.url}/${raw}/faq`,
+    ],
   };
 
   return (
@@ -101,6 +112,7 @@ export default async function HomePage({
       <ProductGrid dict={dict} locale={raw} />
       <MidCta dict={dict} />
       <HowItWorks dict={dict} locale={raw} />
+      <BlogTeaser dict={dict} locale={raw} />
       <FaqSection dict={dict} locale={raw} />
       <ContactBlock dict={dict} locale={raw} />
     </>

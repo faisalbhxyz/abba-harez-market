@@ -1,3 +1,4 @@
+import { getBlogContent, getLatestPosts } from "@/lib/blog";
 import type { Dictionary } from "@/lib/dictionaries";
 import type { Locale } from "@/lib/i18n";
 import { SITE } from "@/lib/contact";
@@ -11,10 +12,11 @@ type Props = {
 
 export function Footer({ locale, dict }: Props) {
   const year = new Date().getFullYear();
+  const latestPosts = getLatestPosts(4);
 
   return (
     <footer className="mt-auto border-t border-[var(--line)] bg-bg-soft">
-      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
+      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:px-6 md:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1fr_1fr_1.1fr]">
         <div>
           <Image
             src="/logo-header.png"
@@ -49,6 +51,11 @@ export function Footer({ locale, dict }: Props) {
               </Link>
             </li>
             <li>
+              <Link href={`/${locale}/blog`} className="hover:text-teal">
+                {dict.nav.blog}
+              </Link>
+            </li>
+            <li>
               <Link href={`/${locale}/faq`} className="hover:text-teal">
                 {dict.nav.faq}
               </Link>
@@ -76,6 +83,27 @@ export function Footer({ locale, dict }: Props) {
                 </Link>
               </li>
             ))}
+          </ul>
+        </div>
+
+        <div>
+          <p className="mb-3 text-sm font-semibold text-teal">
+            {dict.nav.blog}
+          </p>
+          <ul className="space-y-2 text-sm text-mist">
+            {latestPosts.map((post) => {
+              const content = getBlogContent(post, locale);
+              return (
+                <li key={post.slug}>
+                  <Link
+                    href={`/${locale}/blog/${post.slug}`}
+                    className="line-clamp-2 hover:text-teal"
+                  >
+                    {content.title}
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
         </div>
 

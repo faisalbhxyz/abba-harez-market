@@ -50,6 +50,9 @@ export function Header({ locale, dict }: Props) {
           <Link href={`/${locale}/products`} className="hover:text-teal">
             {dict.nav.products}
           </Link>
+          <Link href={`/${locale}/blog`} className="hover:text-teal">
+            {dict.nav.blog}
+          </Link>
           <Link href={`/${locale}/faq`} className="hover:text-teal">
             {dict.nav.faq}
           </Link>
@@ -98,6 +101,12 @@ export function Header({ locale, dict }: Props) {
           className="shrink-0 whitespace-nowrap hover:text-teal"
         >
           {dict.nav.products}
+        </Link>
+        <Link
+          href={`/${locale}/blog`}
+          className="shrink-0 whitespace-nowrap hover:text-teal"
+        >
+          {dict.nav.blog}
         </Link>
         <Link
           href={`/${locale}/faq`}

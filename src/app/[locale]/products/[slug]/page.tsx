@@ -1,7 +1,13 @@
 import { PRODUCT_IDS, isProductId, SITE } from "@/lib/contact";
+import { getPostsByProduct, getBlogContent } from "@/lib/blog";
 import { getDictionary, getProductItem } from "@/lib/dictionaries";
 import { isLocale, locales } from "@/lib/i18n";
 import { PRODUCT_IMAGES } from "@/lib/product-images";
+import {
+  hreflangAlternates,
+  indexFollowRobots,
+  localSeoExtra,
+} from "@/lib/seo";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -29,13 +35,10 @@ export async function generateMetadata({
       absolute: item.seoTitle,
     },
     description: item.seoDescription,
+    robots: indexFollowRobots,
     alternates: {
       canonical: `/${raw}/products/${slug}`,
-      languages: {
-        ar: `/ar/products/${slug}`,
-        en: `/en/products/${slug}`,
-        "x-default": `/ar/products/${slug}`,
-      },
+      languages: hreflangAlternates(`/products/${slug}`),
     },
     openGraph: {
       title: item.seoTitle,
@@ -45,6 +48,7 @@ export async function generateMetadata({
         ? [{ url: image.src, alt: raw === "ar" ? image.altAr : image.altEn }]
         : undefined,
     },
+    other: localSeoExtra(raw),
   };
 }
 
@@ -59,6 +63,7 @@ export default async function ProductDetailPage({
   const item = getProductItem(raw, slug);
   if (!item) notFound();
   const image = PRODUCT_IMAGES[slug];
+  const relatedGuides = getPostsByProduct(slug, 2);
 
   const productSchema = {
     "@context": "https://schema.org",
@@ -86,6 +91,11 @@ export default async function ProductDetailPage({
         name: raw === "ar" ? SITE.nameAr : SITE.name,
         telephone: SITE.phoneIntl,
       },
+      areaServed: [
+        { "@type": "City", name: raw === "ar" ? "خميس مشيط" : "Khamis Mushait" },
+        { "@type": "City", name: raw === "ar" ? "أبها" : "Abha" },
+        { "@type": "AdministrativeArea", name: raw === "ar" ? "عسير" : "Asir" },
+      ],
     },
     category: item.name,
     audience: {
@@ -95,6 +105,11 @@ export default async function ProductDetailPage({
         name: raw === "ar" ? "عسير" : "Asir",
       },
     },
+    subjectOf: relatedGuides.map((post) => ({
+      "@type": "BlogPosting",
+      headline: getBlogContent(post, raw).title,
+      url: `${SITE.url}/${raw}/blog/${post.slug}`,
+    })),
   };
 
   const breadcrumbSchema = {
@@ -196,6 +211,30 @@ export default async function ProductDetailPage({
           </div>
         </div>
       </div>
+
+      {relatedGuides.length > 0 ? (
+        <section className="mt-16 border-t border-[var(--line)] pt-12">
+          <h2 className="section-title text-2xl text-ink sm:text-3xl">
+            {dict.blogPage.relatedPosts}
+          </h2>
+          <ul className="mt-6 grid gap-4 sm:grid-cols-2">
+            {relatedGuides.map((post) => {
+              const guide = getBlogContent(post, raw);
+              return (
+                <li key={post.slug}>
+                  <Link
+                    href={`/${raw}/blog/${post.slug}`}
+                    className="block border-s-2 border-brass/50 ps-4 transition hover:border-brass"
+                  >
+                    <h3 className="font-semibold text-ink">{guide.title}</h3>
+                    <p className="mt-1 text-sm text-muted">{guide.excerpt}</p>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ) : null}
 
       {related.length > 0 ? (
         <section className="mt-16 border-t border-[var(--line)] pt-12">

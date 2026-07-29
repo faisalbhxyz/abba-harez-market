@@ -6,6 +6,7 @@ import { FloatActions } from "@/components/FloatActions";
 import { getDictionary } from "@/lib/dictionaries";
 import { getDirection, isLocale, locales, type Locale } from "@/lib/i18n";
 import { SITE } from "@/lib/contact";
+import { indexFollowRobots, localSeoExtra } from "@/lib/seo";
 import type { Metadata } from "next";
 import { Amiri, Cairo, Fraunces, Manrope } from "next/font/google";
 import { notFound } from "next/navigation";
@@ -77,17 +78,9 @@ export async function generateMetadata({
       title: dict.meta.title,
       description: dict.meta.description,
     },
-    other: {
-      "contact:phone_number": SITE.phoneIntl,
-      "og:phone_number": SITE.phoneIntl,
-      "business:contact_data:phone_number": SITE.phoneIntl,
-      "business:contact_data:country_name": "Saudi Arabia",
-    },
+    other: localSeoExtra(locale),
     category: "business",
-    robots: {
-      index: true,
-      follow: true,
-    },
+    robots: indexFollowRobots,
   };
 }
 

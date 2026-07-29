@@ -12,12 +12,36 @@ export type Dictionary = {
     home: string;
     about: string;
     products: string;
+    blog: string;
     faq: string;
     contact: string;
     call: string;
     callHint: string;
     whatsapp: string;
     topBar: string;
+  };
+  blogPage: {
+    title: string;
+    subtitle: string;
+    seoTitle: string;
+    seoDescription: string;
+    keywords: string;
+    readMore: string;
+    updated: string;
+    faqHeading: string;
+    relatedPosts: string;
+    relatedProduct: string;
+    tocHeading: string;
+    serviceAreaHeading: string;
+    serviceAreaBody: string;
+    internalLinksHeading: string;
+    contactLink: string;
+    productsLink: string;
+  };
+  blogTeaser: {
+    title: string;
+    subtitle: string;
+    viewAll: string;
   };
   hero: {
     brand: string;
@@ -131,6 +155,7 @@ export type Dictionary = {
   breadcrumb: {
     home: string;
     products: string;
+    blog: string;
   };
   lang: {
     ar: string;
@@ -145,19 +170,48 @@ const ar: Dictionary = {
     description:
       "سوق أبها حارج في خميس مشيط وأبها — اتصل الآن 0576273356 أو +966576273356. توريد وبيع الألماري والشوكيس والكابينت والمكيفات والثلاجات والمطبخ وأثاث الألومنيوم. رد سريع يومياً.",
     keywords:
-      "0576273356, +966576273356, رقم سوق أبها حارج, اتصل سوق حارج, سوق أبها حارج, سوق حارج, خميس مشيط, أبها, أحياء أبها, الضباب, الربوة, المروج, شمسان, العزيزية, السد, النسيم, توريد منتجات أبها, أثاث أبها, ألماري, شوكيس, كابينت, مكيفات, ثلاجات, مطبخ, أثاث ألومنيوم, عسير, السعودية",
+      "0576273356, +966576273356, رقم سوق أبها حارج, اتصل سوق حارج, سوق أبها حارج, سوق حارج, خميس مشيط, أبها, أحياء أبها, الضباب, الربوة, المروج, شمسان, العزيزية, السد, النسيم, توريد منتجات أبها, أثاث أبها, ألماري للبيع, مكيفات للبيع, كابينت مطبخ, ثلاجة أبها, شوكيس محلات, ألماري, شوكيس, كابينت, مكيفات, ثلاجات, مطبخ, أثاث ألومنيوم, عسير, السعودية, مدونة سوق حارج",
     ogLocale: "ar_SA",
   },
   nav: {
     home: "الرئيسية",
     about: "من نحن",
     products: "المنتجات",
+    blog: "المدونة",
     faq: "الأسئلة",
     contact: "تواصل معنا",
     call: "اتصل الآن",
     callHint: "اتصل مباشرة",
     whatsapp: "واتساب",
     topBar: "للطلب أو البيع اتصل الآن:",
+  },
+  blogPage: {
+    title: "مدونة سوق أبها حارج — أدلة شراء وبيع في خميس مشيط وأبها",
+    subtitle:
+      "مقالات عالية النية للشراء والبيع: ألماري، مكيفات، كابينت، ثلاجات، شوكيس، وأثاث من أسواق عسير. اقرأ ثم اتصل للطلب.",
+    seoTitle: "مدونة SEO | سوق أبها حارج خميس مشيط وأبها 0576273356",
+    seoDescription:
+      "أدلة شراء وبيع أثاث وأجهزة في خميس مشيط وأبها وعسير — ألماري، مكيفات، كابينت، ثلاجات، شوكيس، ألومنيوم. اتصل 0576273356.",
+    keywords:
+      "مدونة سوق أبها حارج, ألماري خميس مشيط, مكيفات أبها, كابينت عسير, سوق حارج, 0576273356",
+    readMore: "اقرأ المقال",
+    updated: "آخر تحديث",
+    faqHeading: "أسئلة شائعة حول هذا الموضوع",
+    relatedPosts: "مقالات ذات صلة",
+    relatedProduct: "فئة المنتج ذات الصلة",
+    tocHeading: "محتويات المقال",
+    serviceAreaHeading: "مناطق الخدمة في عسير",
+    serviceAreaBody:
+      "نخدم خميس مشيط وسوق حارج ومدينة أبها وأحياءها مثل الضباب والربوة والمروج وشمسان والعزيزية والسد والنسيم والخالدية والمنسك — بالإضافة إلى منطقة عسير. للطلب أو البيع اتصل 0576273356.",
+    internalLinksHeading: "روابط مفيدة",
+    contactLink: "تواصل وطلب فوري",
+    productsLink: "تصفح كل المنتجات",
+  },
+  blogTeaser: {
+    title: "أدلة شراء وبيع محلية",
+    subtitle:
+      "مقالات SEO عالية النية لخميس مشيط وأبها — اقرأ ثم اتصل لإتمام الصفقة.",
+    viewAll: "كل مقالات المدونة",
   },
   hero: {
     brand: "سوق أبها حارج",
@@ -424,6 +478,7 @@ const ar: Dictionary = {
   breadcrumb: {
     home: "الرئيسية",
     products: "المنتجات",
+    blog: "المدونة",
   },
   lang: {
     ar: "العربية",
@@ -438,19 +493,48 @@ const en: Dictionary = {
     description:
       "Abha Harej Market in Khamis Mushait & Abha — call now 0576273356 or +966576273356. Source and sell wardrobes, showcases, cabinets, ACs, fridges, kitchen items & aluminum furniture. Fast daily replies.",
     keywords:
-      "0576273356, +966576273356, Abha Harej Market phone, Harej Market number, Abha Harej Market, Harej Market, Khamis Mushait, Abha, Abha neighborhoods, Al-Dabab, Al-Rabwah, Al-Muruj, Shamsan, Al-Aziziyah, Al-Sadd, Al-Naseem, furniture Abha, wardrobes, showcases, cabinets, product sourcing Asir, Saudi Arabia",
+      "0576273356, +966576273356, Abha Harej Market phone, Harej Market number, Abha Harej Market, Harej Market, Khamis Mushait, Abha, Abha neighborhoods, Al-Dabab, Al-Rabwah, Al-Muruj, Shamsan, Al-Aziziyah, Al-Sadd, Al-Naseem, furniture Abha, wardrobes for sale, AC for sale Abha, kitchen cabinets, fridge Abha, shop showcases, wardrobes, showcases, cabinets, product sourcing Asir, Saudi Arabia, Harej Market blog",
     ogLocale: "en_US",
   },
   nav: {
     home: "Home",
     about: "About",
     products: "Products",
+    blog: "Blog",
     faq: "FAQ",
     contact: "Contact",
     call: "Call now",
     callHint: "Tap to call",
     whatsapp: "WhatsApp",
     topBar: "Buy or sell — call now:",
+  },
+  blogPage: {
+    title: "Abha Harej Market blog — buy & sell guides for Khamis Mushait & Abha",
+    subtitle:
+      "High-intent articles for buying and selling: wardrobes, ACs, cabinets, fridges, showcases, and furniture across Asir. Read, then call to order.",
+    seoTitle: "SEO Blog | Abha Harej Market Khamis Mushait & Abha 0576273356",
+    seoDescription:
+      "Buy and sell guides for furniture and appliances in Khamis Mushait, Abha, and Asir — wardrobes, ACs, cabinets, fridges, showcases, aluminum. Call 0576273356.",
+    keywords:
+      "Abha Harej Market blog, wardrobes Khamis Mushait, AC Abha, cabinets Asir, Harej Market, 0576273356",
+    readMore: "Read article",
+    updated: "Updated",
+    faqHeading: "FAQ on this topic",
+    relatedPosts: "Related articles",
+    relatedProduct: "Related product category",
+    tocHeading: "In this article",
+    serviceAreaHeading: "Service areas in Asir",
+    serviceAreaBody:
+      "We serve Khamis Mushait, Harej Market, Abha City, and neighborhoods such as Al-Dabab, Al-Rabwah, Al-Muruj, Shamsan, Al-Aziziyah, Al-Sadd, Al-Naseem, Al-Khalidiyah, and Al-Mansak — plus the wider Asir region. To buy or sell, call 0576273356.",
+    internalLinksHeading: "Helpful links",
+    contactLink: "Contact & order now",
+    productsLink: "Browse all products",
+  },
+  blogTeaser: {
+    title: "Local buy & sell guides",
+    subtitle:
+      "High-intent SEO articles for Khamis Mushait and Abha — read, then call to close the deal.",
+    viewAll: "All blog articles",
   },
   hero: {
     brand: "Abha Harej Market",
@@ -719,6 +803,7 @@ const en: Dictionary = {
   breadcrumb: {
     home: "Home",
     products: "Products",
+    blog: "Blog",
   },
   lang: {
     ar: "العربية",
