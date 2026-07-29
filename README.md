@@ -8,7 +8,8 @@ SEO-friendly bilingual (Arabic default + English) Next.js website for product so
 - English (`/en`) with language switcher
 - Contact-first CTAs: Call, WhatsApp, Email
 - Product categories page
-- Sitemap, robots.txt, Open Graph, JSON-LD
+- High-intent blog + sitemap, robots.txt, Open Graph, JSON-LD
+- Cloudflare Workers deploy via OpenNext
 
 ## Contact
 
@@ -31,3 +32,14 @@ Open [http://localhost:3000](http://localhost:3000) — redirects to `/ar`.
 npm run build
 npm start
 ```
+
+## Cloudflare deploy
+
+```bash
+npm run deploy
+```
+
+Cloudflare Workers Builds settings:
+
+- **Build command:** `npx opennextjs-cloudflare build`
+- **Deploy command:** `npx wrangler deploy`
